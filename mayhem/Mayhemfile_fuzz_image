@@ -1,0 +1,11 @@
+project: savantenvs/cactus
+target: fuzz_image
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_image/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_image
+    libfuzzer: true
+    timeout: 10
+    # the test_thing.png seed is 9501 bytes, above Mayhem's 8192-byte default
+    max_length: 65536
